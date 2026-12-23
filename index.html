@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3faff">
+  <meta name="description" content="我们是益小游，来自中国西安的休闲益智游戏工作室。来玩一关灵感方块，认识方块兔和它的伙伴们。">
+  <title>益小游 YXYJOY · 用创造力，点亮纯粹的快乐</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5.6h10c2.5 0 3.6 1.7 4.1 4.5l1 5.8c.5 3-2 4.4-4.1 2.6L15.2 16H8.8L6 18.5c-2.1 1.8-4.6.4-4.1-2.6l1-5.8C3.4 7.3 4.5 5.6 7 5.6Z"/><path d="M6 10.9h4M8 8.9v4M15.1 11.9h.01M17.7 9.6h.01" stroke-width="2.3"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16.5 10l4.5 4.5M21 10l-4.5 4.5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.1" ry="9.4"/><path d="M3 12h18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="egg" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 4 14C4 9.5 8 2 12 2s8 7.5 8 12Z"/><path d="m4.4 11.7 3.7 2.1 3.9-2.6 3.9 2.6 3.7-2.1"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 7 5.4c.6.5 1.4.5 2 0L20 7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.3 5M4 4v7h7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="3"/><path d="M4 16c-.8-.5-1-1.4-1-2.4V6q0-3 3-3h7.5q1.5 0 2.4 1.3"/></symbol>
+    <symbol id="burst" viewBox="0 0 48 48"><path d="M8 23 13 6M20 29 35 14M26 41l16-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"/></symbol>
+  </svg>
+
+  <a class="skip" href="#games" data-en="Skip to games">跳到游戏</a>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="#top" aria-label="益小游 YXYJOY">
+        <img src="assets/joy-crew/webp/bunny-master.webp" width="54" height="54" alt="">
+        <svg viewBox="0 0 167 36" class="wordmark" aria-hidden="true">
+          <path d="M5 6 14.5 19 24 6M14.5 19v11M33 6l17 24M50 6 33 30M59 6l9.5 13L78 6M68.5 19v11M100 6v15q0 9-9 9-5 0-8-4M143 6l9.5 13L162 6M152.5 19v11"/>
+          <circle cx="121.5" cy="18" r="12.4"/>
+        </svg>
+      </a>
+      <nav id="nav">
+        <a href="#top" aria-current="page" data-en="Home">首页</a>
+        <a href="#games" data-en="Games">游戏作品</a>
+        <a href="#about" data-en="About us">关于我们</a>
+        <a href="#contact" data-en="Contact">联系我们</a>
+      </nav>
+      <div class="controls">
+        <button class="round" id="audio" aria-label="开启声音" aria-pressed="false"><svg class="icon"><use href="#muted"/></svg></button>
+        <button class="round language" id="language" aria-label="Switch to English"><svg class="icon"><use href="#globe"/></svg><span data-en="中文">EN</span></button>
+        <button class="round burger" id="burger" aria-label="打开菜单" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-main wrap">
+        <div class="hero-copy">
+          <h1>
+            <span class="line"><span data-en="Little games,">用创造力，</span><svg class="burst" aria-hidden="true"><use href="#burst"/></svg></span><br>
+            <span class="line"><span data-en="pure ">点亮纯粹的</span><em><span data-en="joy.">快乐。</span><svg class="swoop" viewBox="0 0 166 17" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 Q67 -8 161 7 Q167 8 163 12 Q97 6 6 17 Q0 18 4 15Z"/></svg></em></span>
+          </h1>
+          <p><span data-en="We’re YXYJOY, a puzzle game studio in Xi’an, China.">我们是益小游，来自西安的休闲益智游戏工作室。</span><br><span data-en="We love the games we make. We hope you will, too.">我们很喜欢我们做的游戏，也希望你会喜欢。</span></p>
+          <a class="primary" href="#games"><svg class="icon"><use href="#pad"/></svg><span data-en="Explore games">探索游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="stage">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/joy-crew/webp/hero-mobile.webp">
+            <img src="assets/joy-crew/webp/hero-balance.webp" fetchpriority="high" alt="方块兔和三个伙伴在发光的底座上叠罗汉" data-alt="Block Bunny and three friends balancing on a glowing stand">
+          </picture>
+          <button class="spot red" data-friend="0" aria-label="戳戳方块兔" data-label="Poke Block Bunny"></button>
+          <button class="spot yellow" data-friend="1" aria-label="戳戳黄块" data-label="Poke Sunny"></button>
+          <button class="spot blue" data-friend="2" aria-label="戳戳蓝条" data-label="Poke Blue"></button>
+          <button class="spot purple" data-friend="3" aria-label="戳戳紫星" data-label="Poke Pip"></button>
+          <div class="speech" role="status"></div>
+        </div>
+      </div>
+      <div class="hero-foot wrap">
+        <a class="scroll" href="#games" aria-label="向下滚动" data-label="Scroll down"><span></span><svg class="icon"><use href="#down"/></svg></a>
+        <button class="eggs" data-open="discoveries" aria-label="查看彩蛋线索" data-label="View hidden surprises"><svg class="icon"><use href="#egg"/></svg><span class="total">0 / 3</span></button>
+      </div>
+      <svg viewBox="0 0 1440 50" class="wave" preserveAspectRatio="none" aria-hidden="true"><path fill="white" d="M0 0Q720 95 1440 0V50H0Z"/></svg>
+    </section>
+
+    <section id="games" class="section wrap">
+      <div class="section-head">
+        <h2><span data-en="Our games">游戏作品</span><svg class="burst" aria-hidden="true"><use href="#burst"/></svg></h2>
+        <p data-en="Good ideas start with “What if I tap this?”">好玩的事，往往从「点一下试试」开始。</p>
+      </div>
+      <div class="games-grid">
+        <article>
+          <button class="art puzzle" data-open="game" aria-label="试玩灵感方块" data-label="Play the Project Joy demo">
+            <img loading="lazy" src="assets/puzzle-style/puzzle-c.webp" alt="">
+          </button>
+          <div class="game-title"><h3 data-en="Project Joy">灵感方块</h3><span data-en="In development">开发中</span></div>
+          <p data-en="Slide the blocks and make a path for Bunny. Take your time. There’s no clock.">挪一挪，给方块兔让条路。没有倒计时，慢慢来。</p>
+          <button class="action" data-open="game"><span data-en="Play a mini level">试玩一小关</span><svg class="icon"><use href="#arrow"/></svg></button>
+        </article>
+        <article>
+          <button class="art toy" data-open="lab" aria-label="打开创意玩具箱" data-label="Open the Toy Box">
+            <img loading="lazy" src="assets/joy-crew/webp/surprise-button.webp" alt="">
+          </button>
+          <div class="game-title"><h3 data-en="Toy Box">创意玩具箱</h3><span data-en="Prototyping">原型探索中</span></div>
+          <p data-en="A home for our little experiments. What happens if we give a button a mind of its own?">这里装着还没长大的游戏点子。要是按钮有自己的想法呢？</p>
+          <button class="action" data-open="lab"><span data-en="Try the button">按一下试试</span><svg class="icon"><use href="#arrow"/></svg></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap section about-grid">
+        <div class="about-intro">
+          <h2><span data-en="About us">关于我们</span><svg class="burst" aria-hidden="true"><use href="#burst"/></svg></h2>
+          <p data-en="At YXYJOY, we make the kind of puzzle games we love to play. Sometimes we spend a whole afternoon getting the bounce of a single button just right.">在益小游，我们做自己爱玩的休闲益智游戏。为了一个按钮按下去再弹起来的手感，我们能玩上整整一个下午。</p>
+          <button id="bunny" aria-label="摸摸方块兔" data-label="Pet Block Bunny">
+            <img loading="lazy" src="assets/joy-crew/webp/state-h-rest.webp" alt="">
+            <span id="bunny-note" aria-live="polite" data-en="Where are my ears?">咦，我的耳朵呢？</span>
+          </button>
+        </div>
+        <div class="beliefs">
+          <h3 data-en="Seven things we care about">做游戏时，我们在意的七件事</h3>
+          <details name="principles" open>
+            <summary data-en="Start with play">先让它好玩</summary>
+            <p data-en="We try the simplest version first. If someone hands the phone back and then asks for one more go, we’re onto something.">先把最简单的玩法递给朋友。如果他把手机还回来，又伸手说「让我再试一次」，那就有戏了。</p>
+          </details>
+          <details name="principles">
+            <summary data-en="Respect your time">尊重你的时间</summary>
+            <p data-en="We hope you put the game down with a smile and get back to your day. Your time is yours.">希望你玩得开心，有所启发，然后轻轻松松放下手机，回到自己的生活里。</p>
+          </details>
+          <details name="principles">
+            <summary data-en="Make room for every age">大人小孩都能玩</summary>
+            <p data-en="A child can show a grandparent how it works with one swipe. Then they can figure out the tricky part together.">最好只要比划一下，孩子就能教会爷爷。轮到难题，两个人还能一起琢磨。</p>
+          </details>
+          <details name="principles">
+            <summary data-en="Think like a toy maker">像做玩具一样做游戏</summary>
+            <p data-en="A good set of blocks makes you want to build something. A game piece should make you want to move it.">好积木一摆在面前，手就痒了。我们也想做出那种一看就想碰一碰的游戏。</p>
+          </details>
+          <details name="principles">
+            <summary data-en="Keep the joy simple">留住纯粹的快乐</summary>
+            <p data-en="Two pieces slide neatly into place. That tiny click can be a reward all on its own.">等了好久的两块积木，终于「咔哒」一声合上了。光是这一声，就值得开心。</p>
+          </details>
+          <details name="principles">
+            <summary data-en="Hide surprises in the details">把惊喜藏进细节</summary>
+            <p data-en="Try tapping a character you think is asleep. We love rewarding curiosity, even when it has nothing to do with winning.">试着碰一下正在打盹的角色。我们想给每一次好奇，都准备一个小小的回应。</p>
+          </details>
+          <details name="principles">
+            <summary data-en="Leave space for discovery">简单上手，越玩越有意思</summary>
+            <p data-en="The first move should feel obvious. The clever move, ten levels later, should feel like your own idea.">第一步，凭直觉就能走。到了第十关，忽然发现「原来还能这样」，那份聪明劲儿是你自己的。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section wrap">
+      <div class="contact-panel">
+        <button class="delivery" aria-label="让方块兔送信" data-label="Send a heart with Bunny">
+          <img loading="lazy" src="assets/joy-crew/webp/special-delivery.webp" alt="">
+        </button>
+        <div class="contact-copy">
+          <h2 data-en="Say hello">联系我们</h2>
+          <p data-en="A wild idea, a tricky level, or just a hello? We’d love to hear from you.">有个好点子，卡在了某一关，或者只是想打声招呼？</p>
+          <div class="email">
+            <a href="mailto:hi@yxyjoy.com"><small data-en="Playtesting &amp; feedback">试玩与玩家反馈</small>hi@yxyjoy.com</a>
+            <button data-copy="hi@yxyjoy.com"><svg class="icon"><use href="#copy"/></svg></button>
+          </div>
+          <div class="email">
+            <a href="mailto:hello@yxyjoy.com"><small data-en="Business &amp; general inquiries">商务合作与其他咨询</small>hello@yxyjoy.com</a>
+            <button data-copy="hello@yxyjoy.com"><svg class="icon"><use href="#copy"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="legal">© 2026 YXYJOY<br><span data-en="Xi’an Yixiaoyou Network Technology Co., Ltd.">西安益小游网络科技有限公司</span></div>
+    <button class="peek" aria-label="和大家说再见" data-label="Wave goodbye to the crew"><img loading="lazy" src="assets/joy-crew/webp/footer-peek.webp" alt=""></button>
+    <div class="footer-controls">
+      <button class="eggs" data-open="discoveries" aria-label="查看彩蛋线索" data-label="View hidden surprises"><svg class="icon"><use href="#egg"/></svg><span class="total">0 / 3</span></button>
+      <a class="round" href="#top" aria-label="回到顶部" data-label="Back to top"><svg class="icon"><use href="#down"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="discoveries" aria-labelledby="egg-title">
+    <button class="round close" aria-label="关闭" data-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
+    <h3 id="egg-title" data-en="Hidden surprises">藏起来的小彩蛋</h3>
+    <p id="progress"></p>
+    <div id="clues"></div>
+  </dialog>
+  <dialog id="game" aria-labelledby="game-title">
+    <button class="round close" aria-label="关闭" data-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
+    <h3 id="game-title"><span data-en="Project Joy">灵感方块</span><small data-en="Web demo">网页试玩</small></h3>
+    <p data-en="Tap or swipe the blocks to guide Bunny to the exit below.">点选或滑动积木，把方块兔送到下方出口。</p>
+    <div id="board" role="group" aria-label="滑块棋盘" data-label="Sliding puzzle"></div>
+    <div class="play-tools">
+      <button id="restart"><svg class="icon"><use href="#reset"/></svg><span data-en="Reset">重来</span></button>
+      <b id="moves" role="status"></b>
+      <button id="hint" data-en="Hint">提示</button>
+    </div>
+    <a class="action" href="mailto:hi@yxyjoy.com?subject=Project%20Joy"><span data-en="Send us feedback">聊聊试玩感受</span><svg class="icon"><use href="#mail"/></svg></a>
+  </dialog>
+  <dialog id="lab" aria-labelledby="lab-title">
+    <button class="round close" aria-label="关闭" data-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
+    <h3 id="lab-title" data-en="Toy Box">创意玩具箱</h3>
+    <p id="lab-text" role="status"></p>
+    <button id="switch" aria-labelledby="lab-text"><img src="assets/joy-crew/webp/face-sleepy.webp" alt=""><span>ϟ</span></button>
+  </dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>
